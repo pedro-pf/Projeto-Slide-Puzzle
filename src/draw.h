@@ -5,6 +5,9 @@
 #include "board.h"
 
 void draw_background(Texture2D mesa, Color cor_fundo);
+#include "game.c"
+#include "game.h"
+#include "board.c"
 
 void draw_puzzle(
     Texture2D imagem,

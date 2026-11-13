@@ -2,7 +2,6 @@
 #include <time.h>
 
 #include "raylib.h"
-
 #include "game.h"
 #include "draw.h"
 #include "input.h"
