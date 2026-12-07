@@ -28,6 +28,7 @@ static Texture2D carregar_textura_opcional(
     return textura;
 }
 
+
 Sound som;
 Sound vitoria;
 static void desenhar_ranking(const Ranking *ranking)
@@ -53,7 +54,6 @@ static void desenhar_ranking(const Ranking *ranking)
         );
     }
 }
-
 
 
 int main(void)

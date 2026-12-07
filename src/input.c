@@ -9,6 +9,7 @@
 static int digitando_nome = 0;
 static int mostrando_ranking = 0;
 
+
 extern Sound som;
 
 int input_is_typing_name(void)
@@ -84,6 +85,7 @@ void input_update(Game *game, Rectangle area_tabuleiro)
     if (IsKeyPressed(KEY_UP)){
     if (IsKeyPressed(KEY_UP)){
 
+
     if (digitando_nome) {
         input_nome(game);
         return;
@@ -106,6 +108,7 @@ void input_update(Game *game, Rectangle area_tabuleiro)
         game_move_direction(game, 3);
 
 
+
         PlaySound(som);
     }
 
@@ -118,6 +121,10 @@ void input_update(Game *game, Rectangle area_tabuleiro)
     input_mouse(game, area_tabuleiro);
         PlaySound(som);
     }
+
+    input_mouse(game, area_tabuleiro);
+
+
     if (IsKeyPressed(KEY_R))
         game_restart(game);
 
