@@ -28,6 +28,30 @@ static Texture2D carregar_textura_opcional(
     return textura;
 }
 
+static void desenhar_ranking(const Ranking *ranking)
+{
+    DrawRectangle(580, 10, 310, 300, Fade(RAYWHITE, 0.9f));
+    DrawText("RANKING", 590, 18, 20, BLACK);
+
+    for (int i = 0; i < ranking->quantidade && i < 10; i++)
+    {
+        DrawText(
+            TextFormat(
+                "%d. %s  %dx%d  %d mov",
+                i + 1,
+                ranking->itens[i].nome,
+                ranking->itens[i].tamanho,
+                ranking->itens[i].tamanho,
+                ranking->itens[i].movimentos
+            ),
+            590,
+            50 + i * 24,
+            16,
+            BLACK
+        );
+    }
+}
+
 int main(void)
 {
     const int largura_inicial = 900;
@@ -67,8 +91,6 @@ int main(void)
 
     while (!WindowShouldClose())
     {
-        input_update(game);
-
         float largura_tela =
             (float)GetRenderWidth();
 
@@ -83,6 +105,8 @@ int main(void)
             tamanho_tabuleiro,
             tamanho_tabuleiro
         };
+
+        input_update(game, area_tabuleiro);
 
         BeginDrawing();
 
@@ -100,8 +124,8 @@ int main(void)
         DrawRectangle(
             10,
             10,
-            310,
-            65,
+            560,
+            90,
             Fade(RAYWHITE, 0.85f)
         );
 
@@ -117,12 +141,35 @@ int main(void)
         );
 
         DrawText(
-            "Setas: mover | R: reiniciar | F11: tela cheia",
+            "Setas/mouse: mover | R: reiniciar | 3/4/5: tamanho | F11: tela cheia",
             20,
             48,
             12,
             DARKGRAY
         );
+
+        DrawText(
+            "S: salvar | L: carregar | N: nome | TAB: ranking",
+            20,
+            64,
+            12,
+            DARKGRAY
+        );
+
+        DrawText(
+            TextFormat(
+                "Jogador: %s%s",
+                game_get_name(game),
+                input_is_typing_name() ? "_" : ""
+            ),
+            20,
+            80,
+            14,
+            BLACK
+        );
+
+        if (input_show_ranking())
+            desenhar_ranking(game_get_ranking(game));
 
         if (game_is_won(game))
         {

@@ -1,8 +1,10 @@
-
 #include "game.h"
 #include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
 
 #define EMBARALHAMENTO_PADRAO 100
+#define ARQUIVO_RANKING "ranking.bin"
 
 Game *game_create(int tamanho)
 {
@@ -25,6 +27,9 @@ Game *game_create(int tamanho)
     game->movimentos = 0;
     game->venceu = 0;
     game->iniciado = 0;
+
+    strcpy(game->nome, "Jogador");
+    ranking_carregar(&game->ranking, ARQUIVO_RANKING);
 
     board_initialize(game->board);
 
@@ -68,8 +73,13 @@ int game_move(Game *game, int linha, int coluna)
     if (moveu) {
         game->movimentos++;
 
-        if (board_is_solved(game->board))
+        if (board_is_solved(game->board)) {
             game->venceu = 1;
+
+            ranking_adicionar(&game->ranking, game->nome,
+                              game->tamanho, game->movimentos);
+            ranking_salvar(&game->ranking, ARQUIVO_RANKING);
+        }
     }
 
     return moveu;
@@ -191,4 +201,122 @@ Board *game_get_board(Game *game)
         return NULL;
 
     return game->board;
+}
+
+void game_set_name(Game *game, const char *nome)
+{
+    if (game == NULL || nome == NULL)
+        return;
+
+    strncpy(game->nome, nome, NOME_MAX - 1);
+    game->nome[NOME_MAX - 1] = '\0';
+}
+
+const char *game_get_name(Game *game)
+{
+    if (game == NULL)
+        return "";
+
+    return game->nome;
+}
+
+const Ranking *game_get_ranking(Game *game)
+{
+    if (game == NULL)
+        return NULL;
+
+    return &game->ranking;
+}
+
+int game_search_player(Game *game, const char *nome)
+{
+    if (game == NULL)
+        return -1;
+
+    return ranking_buscar(&game->ranking, nome);
+}
+
+int game_save(Game *game, const char *caminho)
+{
+    if (game == NULL || game->iniciado == 0)
+        return 0;
+
+    FILE *arquivo = fopen(caminho, "wb");
+
+    if (arquivo == NULL)
+        return 0;
+
+    int quantidade = game->tamanho * game->tamanho;
+
+    fwrite(&game->tamanho, sizeof(int), 1, arquivo);
+    fwrite(&game->movimentos, sizeof(int), 1, arquivo);
+    fwrite(&game->venceu, sizeof(int), 1, arquivo);
+    fwrite(game->board->tabuleiro, sizeof(int), quantidade, arquivo);
+
+    fclose(arquivo);
+
+    return 1;
+}
+
+int game_load(Game *game, const char *caminho)
+{
+    if (game == NULL)
+        return 0;
+
+    FILE *arquivo = fopen(caminho, "rb");
+
+    if (arquivo == NULL)
+        return 0;
+
+    int tamanho, movimentos, venceu;
+
+    if (fread(&tamanho, sizeof(int), 1, arquivo) != 1 ||
+        fread(&movimentos, sizeof(int), 1, arquivo) != 1 ||
+        fread(&venceu, sizeof(int), 1, arquivo) != 1 ||
+        tamanho < 2 || tamanho > 10) {
+        fclose(arquivo);
+        return 0;
+    }
+
+    int quantidade = tamanho * tamanho;
+    int *lido = malloc(quantidade * sizeof(int));
+
+    if (lido == NULL) {
+        fclose(arquivo);
+        return 0;
+    }
+
+    int ok = (int)fread(lido, sizeof(int), quantidade, arquivo) == quantidade;
+
+    fclose(arquivo);
+
+    /* valida: precisa ser uma permutação de 0..quantidade-1 */
+    if (ok) {
+        int *visto = calloc(quantidade, sizeof(int));
+
+        if (visto == NULL) {
+            ok = 0;
+        } else {
+            for (int i = 0; i < quantidade && ok; i++) {
+                if (lido[i] < 0 || lido[i] >= quantidade || visto[lido[i]])
+                    ok = 0;
+                else
+                    visto[lido[i]] = 1;
+            }
+            free(visto);
+        }
+    }
+
+    if (ok && game_set_size(game, tamanho)) {
+        memcpy(game->board->tabuleiro, lido, quantidade * sizeof(int));
+        game->movimentos = movimentos;
+        game->venceu = venceu;
+        game->iniciado = 1;
+    } else {
+        ok = 0;
+    }
+
+    free(lido);
+
+    return ok;
 }
