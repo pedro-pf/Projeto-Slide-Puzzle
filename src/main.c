@@ -27,13 +27,22 @@ static Texture2D carregar_textura_opcional(
 
     return textura;
 }
-
 Sound som;
 Sound vitoria;
 static void desenhar_ranking(const Ranking *ranking)
 {
     DrawRectangle(580, 10, 310, 300, Fade(RAYWHITE, 0.9f));
     DrawText("RANKING", 590, 18, 20, BLACK);
+
+
+Sound som;
+Sound vitoria;
+}
+static void desenhar_ranking(const Ranking *ranking)
+{
+    DrawRectangle(580, 10, 310, 300, Fade(RAYWHITE, 0.9f));
+    DrawText("RANKING", 590, 18, 20, BLACK);
+
 
     for (int i = 0; i < ranking->quantidade && i < 10; i++)
     {
@@ -53,6 +62,7 @@ static void desenhar_ranking(const Ranking *ranking)
         );
     }
 }
+
 
 int main(void)
 {
