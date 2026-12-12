@@ -54,6 +54,8 @@ static void desenhar_ranking(const Ranking *ranking)
     }
 }
 
+
+
 int main(void)
 {
     bool tocando = false;

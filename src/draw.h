@@ -17,4 +17,6 @@ void draw_puzzle(
     Rectangle area
 );
 
+
+
 #endif
