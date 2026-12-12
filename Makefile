@@ -2,14 +2,15 @@ CC = gcc
 
 CFLAGS = -Wall -Wextra -std=c99 -Isrc
 
-LIBS = -lraylib -lopengl32 -lgdi32 -lwinmm
+LIBS = -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 
 SRC = \
 	src/main.c \
 	src/board.c \
 	src/game.c \
 	src/draw.c \
-	src/input.c
+	src/input.c \
+	src/ranking.c
 
 OBJ = $(SRC:.c=.o)
 
