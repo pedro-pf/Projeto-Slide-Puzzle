@@ -1,4 +1,5 @@
 #include "game.h"
+#include "ranking.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -142,7 +143,6 @@ int game_is_won(Game *game)
 {
     if (game == NULL)
         return 0;
-
     return game->venceu;
 }
 

@@ -2,11 +2,16 @@
 #include <string.h>
 #include "raylib.h"
 #include "input.h"
+#include "draw.h"
 
 #define ARQUIVO_SAVE "save.bin"
 
 static int digitando_nome = 0;
 static int mostrando_ranking = 0;
+
+
+extern Sound som;
+
 
 int input_is_typing_name(void)
 {
@@ -61,7 +66,8 @@ static void input_mouse(Game *game, Rectangle area)
     int coluna = (int)((mouse.x - area.x) / (area.width / lado));
     int linha = (int)((mouse.y - area.y) / (area.height / lado));
 
-    game_move(game, linha, coluna);
+    if (game_move(game, linha, coluna))
+        PlaySound(som);
 }
 
 static void input_trocar_tamanho(Game *game, int tamanho)
@@ -80,17 +86,17 @@ void input_update(Game *game, Rectangle area_tabuleiro)
         return;
     }
 
-    if (IsKeyPressed(KEY_UP))
-        game_move_direction(game, 0);
+    if (IsKeyPressed(KEY_UP) && game_move_direction(game, 0))
+        PlaySound(som);
 
-    if (IsKeyPressed(KEY_DOWN))
-        game_move_direction(game, 1);
+    if (IsKeyPressed(KEY_DOWN) && game_move_direction(game, 1))
+        PlaySound(som);
 
-    if (IsKeyPressed(KEY_LEFT))
-        game_move_direction(game, 2);
+    if (IsKeyPressed(KEY_LEFT) && game_move_direction(game, 2))
+        PlaySound(som);
 
-    if (IsKeyPressed(KEY_RIGHT))
-        game_move_direction(game, 3);
+    if (IsKeyPressed(KEY_RIGHT) && game_move_direction(game, 3))
+        PlaySound(som);
 
     input_mouse(game, area_tabuleiro);
 
