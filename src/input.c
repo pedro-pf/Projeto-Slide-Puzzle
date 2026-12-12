@@ -82,7 +82,11 @@ void input_update(Game *game, Rectangle area_tabuleiro)
 
 
 
+
     if (IsKeyPressed(KEY_UP)){
+    if (IsKeyPressed(KEY_UP)){
+
+
     if (IsKeyPressed(KEY_UP)){
 
 
@@ -92,7 +96,9 @@ void input_update(Game *game, Rectangle area_tabuleiro)
     }
 
     if (IsKeyPressed(KEY_UP))
+
     if (IsKeyPressed(KEY_UP)){
+
         game_move_direction(game, 0);
         PlaySound(som);
     }
@@ -109,6 +115,7 @@ void input_update(Game *game, Rectangle area_tabuleiro)
 
 
 
+
         PlaySound(som);
     }
 
@@ -124,6 +131,12 @@ void input_update(Game *game, Rectangle area_tabuleiro)
 
     input_mouse(game, area_tabuleiro);
 
+
+        PlaySound(som);
+    }
+
+
+    input_mouse(game, area_tabuleiro);
 
     if (IsKeyPressed(KEY_R))
         game_restart(game);
