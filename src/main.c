@@ -28,8 +28,11 @@ static Texture2D carregar_textura_opcional(
     return textura;
 }
 
+Sound som;
+Sound vitoria;
 int main(void)
 {
+    bool tocando = false;
     const int largura_inicial = 900;
     const int altura_inicial = 500;
 
@@ -38,9 +41,15 @@ int main(void)
         altura_inicial,
         "Slide Puzzle"
     );
+   
 
     SetTargetFPS(60);
-
+ InitAudioDevice();
+ SetMasterVolume(1.0f);
+   
+    som = LoadSound("Assets/Mover.wav");
+    vitoria = LoadSound("Assets/Ganhou.mp3");
+    SetSoundVolume(som, 1.0f);
     srand((unsigned int)time(NULL));
 
     Game *game = game_create(3);
@@ -126,6 +135,10 @@ int main(void)
 
         if (game_is_won(game))
         {
+            if (!tocando) {
+                PlaySound(vitoria);
+                tocando = true;
+            }
             const char *mensagem =
                 "PUZZLE COMPLETO!";
 
@@ -167,6 +180,9 @@ int main(void)
                 tamanho_fonte,
                 DARKGREEN
             );
+        }
+        else {
+            tocando = false;
         }
 
         EndDrawing();

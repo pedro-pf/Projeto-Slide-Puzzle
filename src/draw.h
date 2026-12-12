@@ -4,6 +4,7 @@
 #include "raylib.h"
 #include "board.h"
 
+extern Sound som;
 
 void draw_background(Texture2D mesa, Color cor_fundo);
 
@@ -12,5 +13,7 @@ void draw_puzzle(
     const Board *tabuleiro,
     Rectangle area
 );
+
+
 
 #endif

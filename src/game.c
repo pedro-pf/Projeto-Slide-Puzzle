@@ -132,7 +132,6 @@ int game_is_won(Game *game)
 {
     if (game == NULL)
         return 0;
-
     return game->venceu;
 }
 
