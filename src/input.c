@@ -66,7 +66,8 @@ static void input_mouse(Game *game, Rectangle area)
     int coluna = (int)((mouse.x - area.x) / (area.width / lado));
     int linha = (int)((mouse.y - area.y) / (area.height / lado));
 
-    game_move(game, linha, coluna);
+    if (game_move(game, linha, coluna))
+        PlaySound(som);
 }
 
 static void input_trocar_tamanho(Game *game, int tamanho)
@@ -80,65 +81,27 @@ void input_update(Game *game, Rectangle area_tabuleiro)
     if (game == NULL)
         return;
 
-
-
-    if (IsKeyPressed(KEY_UP)){
-    if (IsKeyPressed(KEY_UP)){
-
-
-    if (IsKeyPressed(KEY_UP)){
-
-
     if (digitando_nome) {
         input_nome(game);
         return;
     }
 
-    if (IsKeyPressed(KEY_UP))
-
-    if (IsKeyPressed(KEY_UP)){
-
-        game_move_direction(game, 0);
-        PlaySound(som);
-    }
-    if (IsKeyPressed(KEY_DOWN)){
-        game_move_direction(game, 1);
-        PlaySound(som);
-    }
-    if (IsKeyPressed(KEY_LEFT)){
-        game_move_direction(game, 2);
-        PlaySound(som);
-    }
-    if (IsKeyPressed(KEY_RIGHT)){
-        game_move_direction(game, 3);
-
-        PlaySound(som);
-    }
-
-    input_mouse(game, area_tabuleiro);
-
+    if (IsKeyPressed(KEY_UP) && game_move_direction(game, 0))
         PlaySound(som);
 
-    input_mouse(game, area_tabuleiro);
-
+    if (IsKeyPressed(KEY_DOWN) && game_move_direction(game, 1))
         PlaySound(som);
-    }
 
-    input_mouse(game, area_tabuleiro);
-
-
+    if (IsKeyPressed(KEY_LEFT) && game_move_direction(game, 2))
         PlaySound(som);
-    }
 
+    if (IsKeyPressed(KEY_RIGHT) && game_move_direction(game, 3))
+        PlaySound(som);
 
     input_mouse(game, area_tabuleiro);
 
     if (IsKeyPressed(KEY_R))
         game_restart(game);
-
-
-    if (IsKeyPressed(KEY_R)) 
-            game_restart(game);
 
     if (IsKeyPressed(KEY_THREE))
         input_trocar_tamanho(game, 3);
@@ -168,5 +131,4 @@ void input_update(Game *game, Rectangle area_tabuleiro)
 
     if (IsKeyPressed(KEY_F11))
         ToggleFullscreen();
-}
 }

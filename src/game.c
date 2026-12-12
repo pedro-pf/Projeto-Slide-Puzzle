@@ -1,5 +1,5 @@
 #include "game.h"
-#include "ranking.c"
+#include "ranking.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
