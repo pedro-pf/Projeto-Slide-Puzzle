@@ -12,6 +12,7 @@ static int mostrando_ranking = 0;
 
 extern Sound som;
 
+
 int input_is_typing_name(void)
 {
     return digitando_nome;
@@ -81,8 +82,6 @@ void input_update(Game *game, Rectangle area_tabuleiro)
 
 
 
-
-
     if (IsKeyPressed(KEY_UP)){
     if (IsKeyPressed(KEY_UP)){
 
@@ -113,19 +112,15 @@ void input_update(Game *game, Rectangle area_tabuleiro)
     if (IsKeyPressed(KEY_RIGHT)){
         game_move_direction(game, 3);
 
-
-
-
         PlaySound(som);
     }
 
     input_mouse(game, area_tabuleiro);
 
         PlaySound(som);
-    }
-
 
     input_mouse(game, area_tabuleiro);
+
         PlaySound(som);
     }
 
@@ -140,6 +135,10 @@ void input_update(Game *game, Rectangle area_tabuleiro)
 
     if (IsKeyPressed(KEY_R))
         game_restart(game);
+
+
+    if (IsKeyPressed(KEY_R)) 
+            game_restart(game);
 
     if (IsKeyPressed(KEY_THREE))
         input_trocar_tamanho(game, 3);
@@ -169,4 +168,5 @@ void input_update(Game *game, Rectangle area_tabuleiro)
 
     if (IsKeyPressed(KEY_F11))
         ToggleFullscreen();
+}
 }
