@@ -79,7 +79,10 @@ void input_update(Game *game, Rectangle area_tabuleiro)
         return;
 
 
+
     if (IsKeyPressed(KEY_UP)){
+    if (IsKeyPressed(KEY_UP)){
+
     if (digitando_nome) {
         input_nome(game);
         return;
@@ -100,11 +103,17 @@ void input_update(Game *game, Rectangle area_tabuleiro)
     if (IsKeyPressed(KEY_RIGHT)){
         game_move_direction(game, 3);
 
+
         PlaySound(som);
     }
 
     input_mouse(game, area_tabuleiro);
 
+        PlaySound(som);
+    }
+
+
+    input_mouse(game, area_tabuleiro);
     if (IsKeyPressed(KEY_R))
         game_restart(game);
 
