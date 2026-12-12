@@ -76,16 +76,14 @@ void input_update(Game *game, Rectangle area_tabuleiro)
     if (game == NULL)
         return;
 
-<<<<<<< HEAD
     if (IsKeyPressed(KEY_UP)){
-=======
+
     if (digitando_nome) {
         input_nome(game);
         return;
     }
 
     if (IsKeyPressed(KEY_UP))
->>>>>>> 84784e2ea96210f6a1917306ccadfe11d99535f4
         game_move_direction(game, 0);
         PlaySound(som);
     }
@@ -99,14 +97,11 @@ void input_update(Game *game, Rectangle area_tabuleiro)
     }
     if (IsKeyPressed(KEY_RIGHT)){
         game_move_direction(game, 3);
-<<<<<<< HEAD
         PlaySound(som);
     }
-=======
+
 
     input_mouse(game, area_tabuleiro);
-
->>>>>>> 84784e2ea96210f6a1917306ccadfe11d99535f4
     if (IsKeyPressed(KEY_R))
         game_restart(game);
 
